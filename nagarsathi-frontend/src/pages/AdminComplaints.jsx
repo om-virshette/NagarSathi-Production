@@ -7,6 +7,7 @@ import {
   AlertCircle, CalendarDays
 } from "lucide-react";
 import api from "../api/axios";
+import { resolveMediaUrl } from "../api/config";
 import "../styles/admin-complaints.css";
 
 const STATUS_OPTIONS = [
@@ -336,9 +337,7 @@ export default function AdminComplaints() {
                   <div className="ac-detail-section">
                     <h4>Complaint Image</h4>
                     <a
-                      href={String(item.image).startsWith("http")
-                        ? item.image
-                        : `http://127.0.0.1:8000${item.image}`}
+                      href={resolveMediaUrl(item.image)}
                       target="_blank"
                       rel="noreferrer"
                     >

@@ -1,4 +1,5 @@
-from django.core.exceptions import ObjectDoesNotExist
+from django.core.exceptions import ObjectDoesNotExist, ValidationError as DjangoValidationError
+from .utils import validate_uploaded_image
 from django.db import transaction
 from django.utils import timezone
 from rest_framework.permissions import IsAuthenticated
@@ -376,6 +377,14 @@ class ComplaintResolveView(APIView):
                         "Please upload a photo of the completed work."
                     ]
                 },
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        try:
+            validate_uploaded_image(evidence_image)
+        except DjangoValidationError as exc:
+            return Response(
+                {"evidence_image": exc.messages},
                 status=status.HTTP_400_BAD_REQUEST,
             )
 

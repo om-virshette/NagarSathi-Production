@@ -1,5 +1,8 @@
+from django.core.exceptions import ValidationError as DjangoValidationError
 from rest_framework import serializers
+from .ai_detection import analyze_complaint_image
 from .models import Complaint, AssignmentHistory, ResolutionRecord
+from .utils import extract_gps_from_image, validate_uploaded_image
 
 
 class ComplaintSerializer(serializers.ModelSerializer):
@@ -155,11 +158,30 @@ class ComplaintSerializer(serializers.ModelSerializer):
 
         return None
 
+    def validate_image(self, value):
+        try:
+            return validate_uploaded_image(value)
+        except DjangoValidationError as exc:
+            raise serializers.ValidationError(exc.messages)
+
     def create(self, validated_data):
         request = self.context.get("request")
 
         if request and request.user.is_authenticated:
             validated_data["citizen"] = request.user
+
+        image = validated_data.get("image")
+        if image is not None:
+            if validated_data.get("latitude") is None or validated_data.get("longitude") is None:
+                exif_lat, exif_lon = extract_gps_from_image(image)
+                if validated_data.get("latitude") is None and exif_lat is not None:
+                    validated_data["latitude"] = exif_lat
+                if validated_data.get("longitude") is None and exif_lon is not None:
+                    validated_data["longitude"] = exif_lon
+
+            ai_result = analyze_complaint_image(image)
+            if ai_result.get("available") and ai_result.get("category"):
+                validated_data["ai_category"] = ai_result["category"]
 
         return super().create(validated_data)
 

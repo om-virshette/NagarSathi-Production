@@ -1,11 +1,11 @@
-
 from django.urls import path
 
+from .ai_views import ComplaintAnalyzeView
 from .views import (
-    ComplaintListCreateView,
-    ComplaintDetailView,
     ComplaintAssignView,
+    ComplaintDetailView,
     ComplaintHistoryView,
+    ComplaintListCreateView,
     ComplaintResolveView,
 )
 
@@ -14,6 +14,11 @@ urlpatterns = [
         "complaints/",
         ComplaintListCreateView.as_view(),
         name="complaint-list-create",
+    ),
+    path(
+        "complaints/analyze/",
+        ComplaintAnalyzeView.as_view(),
+        name="complaint-analyze",
     ),
     path(
         "complaints/<int:pk>/",

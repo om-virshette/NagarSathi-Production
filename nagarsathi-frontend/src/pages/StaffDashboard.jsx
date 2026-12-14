@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 
 import api from "../api/axios";
+import { resolveMediaUrl } from "../api/config";
 import { logoutUser, getCurrentUser } from "../api/auth";
 import "../styles/staff-dashboard.css";
 
@@ -74,23 +75,7 @@ function getErrorMessage(err, fallback) {
   complaints/photo.jpg
 */
 function getImageUrl(image) {
-  if (!image) return "";
-
-  const imagePath = String(image).trim();
-
-  if (!imagePath) return "";
-
-  if (/^(https?:\/\/|data:|blob:)/i.test(imagePath)) {
-    return imagePath;
-  }
-
-  const cleanPath = imagePath.replace(/^\/+/, "");
-
-  const mediaPath = cleanPath.startsWith("media/")
-    ? cleanPath
-    : `media/${cleanPath}`;
-
-  return `http://127.0.0.1:8000/${mediaPath}`;
+  return resolveMediaUrl(image);
 }
 
 /* --------------------------------------------------

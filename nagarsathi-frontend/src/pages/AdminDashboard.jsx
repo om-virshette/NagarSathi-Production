@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 
 import api from "../api/axios";
+import { resolveMediaUrl } from "../api/config";
 import { logoutUser } from "../api/auth";
 import "../styles/admin-dashboard.css";
 
@@ -51,24 +52,7 @@ function formatDate(value) {
 }
 
 function getImageUrl(imagePath) {
-  if (!imagePath) return null;
-
-  if (
-    imagePath.startsWith("http://") ||
-    imagePath.startsWith("https://")
-  ) {
-    return imagePath;
-  }
-
-  const baseURL =
-    import.meta.env.VITE_API_BASE_URL ||
-    "http://127.0.0.1:8000/api/";
-
-  const serverURL = new URL(baseURL).origin;
-
-  return `${serverURL}${
-    imagePath.startsWith("/") ? "" : "/"
-  }${imagePath}`;
+  return resolveMediaUrl(imagePath) || null;
 }
 
 export default function AdminDashboard() {

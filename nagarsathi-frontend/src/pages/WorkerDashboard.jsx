@@ -16,19 +16,11 @@ import {
   X,
 } from "lucide-react";
 import api from "../api/axios";
+import { resolveMediaUrl } from "../api/config";
 import "../styles/worker-dashboard.css";
 
-const API_ORIGIN = (import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000/api/")
-  .replace(/\/api\/?$/, "")
-  .replace(/\/$/, "");
-
 function imageUrl(value) {
-  if (!value) return "";
-  const raw = String(value).trim();
-  if (/^https?:\/\//i.test(raw)) return raw;
-  if (raw.startsWith("/")) return `${API_ORIGIN}${raw}`;
-  if (raw.startsWith("media/")) return `${API_ORIGIN}/${raw}`;
-  return `${API_ORIGIN}/media/${raw.replace(/^\/+/, "")}`;
+  return resolveMediaUrl(value);
 }
 
 function statusLabel(status) {
