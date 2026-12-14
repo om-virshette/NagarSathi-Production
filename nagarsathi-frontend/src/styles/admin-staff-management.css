@@ -1,0 +1,885 @@
+
+/* =====================================================
+   NAGARSATHI - ADMIN STAFF MANAGEMENT
+   File: src/styles/admin-staff-management.css
+   ===================================================== */
+
+.asm-page {
+  --asm-primary: #2459c4;
+  --asm-primary-dark: #19449f;
+  --asm-text: #182230;
+  --asm-muted: #718096;
+  --asm-border: #e5eaf2;
+  --asm-surface: #ffffff;
+  --asm-background: #f4f7fc;
+
+  min-height: 100vh;
+  padding: 32px;
+  background: var(--asm-background);
+  color: var(--asm-text);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.asm-page *,
+.asm-page *::before,
+.asm-page *::after {
+  box-sizing: border-box;
+}
+
+/* ---------------- HEADER ---------------- */
+
+.asm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-bottom: 28px;
+}
+
+.asm-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.asm-heading-icon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  border: 1px solid #d8e5ff;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #eaf1ff, #dce7ff);
+  color: var(--asm-primary);
+}
+
+.asm-eyebrow {
+  margin: 0 0 6px;
+  color: var(--asm-primary);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.asm-heading h1 {
+  margin: 0;
+  color: var(--asm-text);
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.asm-subtitle {
+  margin: 8px 0 0;
+  color: var(--asm-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.asm-header-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ---------------- BUTTONS ---------------- */
+
+.asm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 43px;
+  padding: 11px 17px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.asm-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.asm-btn:focus-visible,
+.asm-action-btn:focus-visible {
+  outline: 3px solid #a9c5ff;
+  outline-offset: 3px;
+}
+
+.asm-btn:disabled,
+.asm-action-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.asm-btn-primary {
+  border-color: var(--asm-primary);
+  background: var(--asm-primary);
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgb(36 89 196 / 15%);
+}
+
+.asm-btn-primary:hover:not(:disabled) {
+  border-color: var(--asm-primary-dark);
+  background: var(--asm-primary-dark);
+  box-shadow: 0 6px 14px rgb(36 89 196 / 22%);
+}
+
+.asm-btn-secondary {
+  border-color: #dce3ed;
+  background: #ffffff;
+  color: #344256;
+}
+
+.asm-btn-secondary:hover:not(:disabled) {
+  border-color: #b8c7db;
+  background: #f8faff;
+}
+
+/* ---------------- STATISTICS CARDS ---------------- */
+
+.asm-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.asm-stat-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+  padding: 23px 20px;
+  overflow: hidden;
+  border: 1px solid var(--asm-border);
+  border-radius: 15px;
+  background: var(--asm-surface);
+  box-shadow: 0 3px 12px rgb(24 34 48 / 3%);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.asm-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 24px rgb(24 34 48 / 7%);
+}
+
+.asm-stat-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 14px;
+}
+
+.asm-stat-blue {
+  background: #eaf1ff;
+  color: #2459c4;
+}
+
+.asm-stat-green {
+  background: #e4f8ec;
+  color: #16804a;
+}
+
+.asm-stat-red {
+  background: #ffebeb;
+  color: #c53030;
+}
+
+.asm-stat-purple {
+  background: #f0eaff;
+  color: #7544c6;
+}
+
+.asm-stat-card p {
+  margin: 0 0 7px;
+  color: var(--asm-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.asm-stat-card h2 {
+  margin: 0;
+  color: var(--asm-text);
+  font-size: 29px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+/* ---------------- MAIN PANELS ---------------- */
+
+.asm-panel {
+  min-width: 0;
+  margin-bottom: 24px;
+  overflow: hidden;
+  border: 1px solid var(--asm-border);
+  border-radius: 16px;
+  background: var(--asm-surface);
+  box-shadow: 0 4px 16px rgb(24 34 48 / 3%);
+}
+
+.asm-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 23px 25px;
+  border-bottom: 1px solid #edf1f6;
+}
+
+.asm-panel-heading h2 {
+  margin: 0;
+  color: var(--asm-text);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.asm-panel-heading p {
+  margin: 7px 0 0;
+  color: var(--asm-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ---------------- ADD STAFF FORM ---------------- */
+
+.asm-form-panel form {
+  padding: 25px;
+}
+
+.asm-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.asm-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  color: #344256;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.asm-field > span {
+  color: #344256;
+}
+
+.asm-field input,
+.asm-field select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  padding: 0 13px;
+  border: 1px solid #d8e0eb;
+  border-radius: 9px;
+  outline: none;
+  background: #ffffff;
+  color: #243247;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.asm-field input::placeholder {
+  color: #a0aabb;
+}
+
+.asm-field input:hover,
+.asm-field select:hover {
+  border-color: #b9c8dd;
+}
+
+.asm-field input:focus,
+.asm-field select:focus {
+  border-color: #4a78d0;
+  box-shadow: 0 0 0 3px rgb(74 120 208 / 13%);
+}
+
+.asm-field select {
+  cursor: pointer;
+}
+
+.asm-password-wrap {
+  position: relative;
+  display: flex;
+  width: 100%;
+}
+
+.asm-password-wrap input {
+  padding-right: 48px;
+}
+
+.asm-password-wrap button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 46px;
+  border: none;
+  border-radius: 0 9px 9px 0;
+  background: transparent;
+  color: #718096;
+  cursor: pointer;
+}
+
+.asm-password-wrap button:hover {
+  color: var(--asm-primary);
+}
+
+.asm-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 27px;
+  padding-top: 22px;
+  border-top: 1px solid #edf1f6;
+}
+
+/* ---------------- SEARCH ---------------- */
+
+.asm-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 300px;
+  max-width: 100%;
+  min-height: 43px;
+  padding: 0 13px;
+  border: 1px solid #dce3ed;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #8592a5;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.asm-search:focus-within {
+  border-color: #4a78d0;
+  box-shadow: 0 0 0 3px rgb(74 120 208 / 10%);
+}
+
+.asm-search input {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #243247;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.asm-search input::placeholder {
+  color: #98a3b4;
+}
+
+/* ---------------- STAFF TABLE ---------------- */
+
+.asm-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.asm-table {
+  width: 100%;
+  min-width: 1080px;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+}
+
+.asm-table thead th {
+  padding: 16px 18px;
+  border-bottom: 1px solid #e9eef5;
+  background: #f8faff;
+  color: #65748a;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.asm-table tbody td {
+  padding: 17px 18px;
+  border-bottom: 1px solid #edf1f6;
+  background: #ffffff;
+  color: #344256;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.asm-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.asm-table tbody tr {
+  transition: background 0.15s ease;
+}
+
+.asm-table tbody tr:hover td {
+  background: #f9fbff;
+}
+
+/* ---------------- STAFF IDENTITY ---------------- */
+
+.asm-person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 185px;
+}
+
+.asm-avatar {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border: 1px solid #d8e5ff;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #edf3ff, #dce7ff);
+  color: #2459c4;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.asm-person > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.asm-person strong {
+  color: #243247;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.asm-person span {
+  color: #8793a5;
+  font-size: 12px;
+}
+
+.asm-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 150px;
+}
+
+.asm-contact span {
+  color: #5c6b80;
+  font-size: 12px;
+}
+
+/* ---------------- DEPARTMENT LABEL ---------------- */
+
+.asm-department {
+  display: inline-flex;
+  align-items: center;
+  max-width: 200px;
+  padding: 7px 10px;
+  overflow: hidden;
+  border: 1px solid #e2eaf7;
+  border-radius: 7px;
+  background: #f1f5fc;
+  color: #405779;
+  font-size: 12px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------------- STATUS BADGES ---------------- */
+
+.asm-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border: 1px solid transparent;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.asm-status-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.asm-status.is-active {
+  border-color: #c8eed7;
+  background: #eaf9ef;
+  color: #177744;
+}
+
+.asm-status.is-inactive {
+  border-color: #f4d0d0;
+  background: #fff0f0;
+  color: #bd3333;
+}
+
+/* ---------------- ACTION BUTTONS ---------------- */
+
+.asm-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+
+.asm-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 35px;
+  padding: 8px 11px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 750;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color 0.18s ease,
+    background 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.asm-activate-btn {
+  border-color: #bde7ce;
+  background: #effbf3;
+  color: #167344;
+}
+
+.asm-activate-btn:hover:not(:disabled) {
+  border-color: #16804a;
+  background: #16804a;
+  color: #ffffff;
+}
+
+.asm-deactivate-btn {
+  border-color: #f0ddb0;
+  background: #fff9eb;
+  color: #966515;
+}
+
+.asm-deactivate-btn:hover:not(:disabled) {
+  border-color: #bd841c;
+  background: #bd841c;
+  color: #ffffff;
+}
+
+.asm-delete-btn {
+  border-color: #f0caca;
+  background: #fff3f3;
+  color: #bd3030;
+}
+
+.asm-delete-btn:hover:not(:disabled) {
+  border-color: #bd3030;
+  background: #bd3030;
+  color: #ffffff;
+}
+
+.asm-action-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ---------------- EMPTY AND LOADING STATES ---------------- */
+
+.asm-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  min-height: 260px;
+  padding: 35px 20px;
+  color: #8a98aa;
+  text-align: center;
+}
+
+.asm-empty > svg {
+  color: #9baac0;
+}
+
+.asm-empty h3 {
+  margin: 0;
+  color: #344256;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.asm-empty p {
+  margin: 0;
+  color: #8793a5;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.asm-loading-icon {
+  animation: asm-spin 1.2s linear infinite;
+}
+
+@keyframes asm-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------------- ALERT MESSAGES ---------------- */
+
+.asm-message {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.asm-message > svg {
+  flex-shrink: 0;
+}
+
+.asm-message > span,
+.asm-message > p {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.asm-error {
+  border-color: #f2caca;
+  background: #fff2f2;
+  color: #a72e2e;
+}
+
+.asm-success {
+  border-color: #c2e8cf;
+  background: #effbf3;
+  color: #176e3d;
+}
+
+.asm-message-close {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.asm-message-close:hover {
+  background: rgb(0 0 0 / 5%);
+}
+
+/* ---------------- FOOTER ---------------- */
+
+.asm-footer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 0 18px;
+  color: #78869a;
+  font-size: 12px;
+}
+
+.asm-footer svg {
+  flex-shrink: 0;
+  color: #5279bc;
+}
+
+/* ---------------- RESPONSIVE DESIGN ---------------- */
+
+@media (max-width: 1200px) {
+  .asm-page {
+    padding: 25px;
+  }
+
+  .asm-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .asm-stat-card {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .asm-page {
+    padding: 18px;
+  }
+
+  .asm-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .asm-header-actions {
+    width: 100%;
+  }
+
+  .asm-header-actions .asm-btn {
+    flex: 1;
+  }
+
+  .asm-heading h1 {
+    font-size: 25px;
+  }
+
+  .asm-subtitle {
+    font-size: 13px;
+  }
+
+  .asm-panel-heading {
+    padding: 19px;
+  }
+
+  .asm-form-panel form {
+    padding: 19px;
+  }
+
+  .asm-form-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .asm-list-heading {
+    align-items: stretch;
+  }
+
+  .asm-search {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .asm-page {
+    padding: 13px;
+  }
+
+  .asm-heading {
+    align-items: flex-start;
+    gap: 11px;
+  }
+
+  .asm-heading-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+  }
+
+  .asm-heading h1 {
+    font-size: 22px;
+  }
+
+  .asm-eyebrow {
+    font-size: 9px;
+  }
+
+  .asm-stats {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .asm-stat-card {
+    padding: 17px;
+  }
+
+  .asm-stat-card h2 {
+    font-size: 25px;
+  }
+
+  .asm-header-actions {
+    gap: 8px;
+  }
+
+  .asm-header-actions .asm-btn {
+    padding: 10px 11px;
+    font-size: 12px;
+  }
+
+  .asm-form-actions {
+    align-items: stretch;
+    flex-direction: column-reverse;
+  }
+
+  .asm-form-actions .asm-btn {
+    width: 100%;
+  }
+
+  .asm-footer {
+    align-items: flex-start;
+    line-height: 1.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .asm-page *,
+  .asm-page *::before,
+  .asm-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

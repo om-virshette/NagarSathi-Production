@@ -1,0 +1,1081 @@
+
+/* NagarSathi Department Administration */
+
+.adp-layout {
+  min-height: 100vh;
+  display: flex;
+  color: #172033;
+  background: #f5f7fb;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+.adp-layout * {
+  box-sizing: border-box;
+}
+
+.adp-layout button,
+.adp-layout input,
+.adp-layout textarea,
+.adp-layout select {
+  font: inherit;
+}
+
+.adp-sidebar {
+  width: 255px;
+  min-width: 255px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 25px 17px;
+  color: #dbeafe;
+  background: #101d36;
+}
+
+.adp-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 3px 8px 30px;
+  color: white;
+  text-decoration: none;
+}
+
+.adp-brand-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: #2563eb;
+  border-radius: 12px;
+}
+
+.adp-brand strong,
+.adp-brand small {
+  display: block;
+}
+
+.adp-brand strong {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.adp-brand small {
+  margin-top: 4px;
+  color: #9aabc6;
+  font-size: 11px;
+}
+
+.adp-menu-label {
+  margin: 12px 10px 12px;
+  color: #8293b0;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.adp-nav {
+  display: grid;
+  gap: 6px;
+}
+
+.adp-nav-link {
+  min-height: 45px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  color: #b7c5dc;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.adp-nav-link:hover,
+.adp-nav-link.active {
+  color: white;
+  background: #253c62;
+}
+
+.adp-nav-link.active {
+  box-shadow: inset 3px 0 #60a5fa;
+}
+
+.adp-sidebar-bottom {
+  margin-top: auto;
+  padding-top: 28px;
+}
+
+.adp-admin-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 7px;
+  border-top: 1px solid #2a3a55;
+}
+
+.adp-admin-avatar {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: #2563eb;
+  border-radius: 50%;
+  font-weight: 800;
+}
+
+.adp-admin-card strong,
+.adp-admin-card small {
+  display: block;
+}
+
+.adp-admin-card strong {
+  color: white;
+  font-size: 12px;
+}
+
+.adp-admin-card small {
+  margin-top: 4px;
+  color: #9aabc6;
+  font-size: 11px;
+}
+
+.adp-logout {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px;
+  color: #fecaca;
+  background: transparent;
+  border: none;
+  border-radius: 9px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.adp-logout:hover {
+  background: #293149;
+}
+
+/* Main content */
+
+.adp-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.adp-topbar {
+  min-height: 93px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 34px;
+  background: #ffffff;
+  border-bottom: 1px solid #e7ebf2;
+}
+
+.adp-topbar-label {
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.adp-topbar h1 {
+  margin: 6px 0 0;
+  color: #172033;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.adp-refresh-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  color: #334155;
+  background: white;
+  border: 1px solid #dce3ed;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.adp-refresh-button:hover {
+  background: #f8fafc;
+}
+
+.adp-refresh-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.adp-content {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 28px 34px;
+}
+
+.adp-breadcrumb {
+  margin-bottom: 22px;
+  color: #7b879b;
+  font-size: 12px;
+}
+
+.adp-breadcrumb span {
+  margin: 0 9px;
+  color: #c0c9d6;
+}
+
+.adp-page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.adp-page-heading h2 {
+  margin: 0;
+  color: #172033;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.adp-page-heading p {
+  margin: 8px 0 0;
+  color: #758198;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Buttons */
+
+.adp-primary-button,
+.adp-secondary-button,
+.adp-danger-button {
+  min-height: 41px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.adp-primary-button {
+  color: white;
+  background: #2563eb;
+  border: 1px solid #2563eb;
+}
+
+.adp-primary-button:hover:not(:disabled) {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.adp-secondary-button {
+  color: #334155;
+  background: white;
+  border: 1px solid #dbe2ec;
+}
+
+.adp-secondary-button:hover:not(:disabled) {
+  background: #f1f5f9;
+}
+
+.adp-danger-button {
+  color: white;
+  background: #dc2626;
+  border: 1px solid #dc2626;
+}
+
+.adp-danger-button:hover {
+  background: #b91c1c;
+}
+
+.adp-primary-button:disabled,
+.adp-secondary-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Alerts */
+
+.adp-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding: 13px 15px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.adp-alert > svg {
+  flex-shrink: 0;
+}
+
+.adp-alert > span {
+  flex: 1;
+}
+
+.adp-alert > button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.adp-alert-success {
+  color: #166534;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+}
+
+.adp-alert-error {
+  color: #991b1b;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}
+
+/* Statistics */
+
+.adp-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+  margin-bottom: 25px;
+}
+
+.adp-stat-card {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 22px;
+  background: white;
+  border: 1px solid #e8edf4;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.025);
+}
+
+.adp-stat-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 12px;
+}
+
+.adp-stat-icon.blue {
+  color: #2563eb;
+  background: #eff6ff;
+}
+
+.adp-stat-icon.green {
+  color: #15803d;
+  background: #f0fdf4;
+}
+
+.adp-stat-icon.amber {
+  color: #b45309;
+  background: #fffbeb;
+}
+
+.adp-stat-card p {
+  margin: 0 0 8px;
+  color: #758198;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.adp-stat-card h3 {
+  margin: 0;
+  color: #172033;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+/* Table panel */
+
+.adp-table-panel {
+  overflow: hidden;
+  background: white;
+  border: 1px solid #e6ebf2;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.025);
+}
+
+.adp-table-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 23px 24px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.adp-table-heading h3 {
+  margin: 0;
+  color: #172033;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.adp-table-heading p {
+  margin: 6px 0 0;
+  color: #7b879b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.adp-result-count {
+  padding: 7px 10px;
+  color: #475569;
+  background: #f1f5f9;
+  border-radius: 7px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* Search and filter */
+
+.adp-filters {
+  display: flex;
+  gap: 12px;
+  padding: 18px 24px;
+}
+
+.adp-search {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 13px;
+  color: #94a3b8;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+}
+
+.adp-search:focus-within {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+.adp-search input {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  color: #172033;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 12px;
+}
+
+.adp-search input::placeholder {
+  color: #94a3b8;
+}
+
+.adp-status-filter {
+  width: 145px;
+  max-width: 100%;
+  padding: 0 12px;
+  color: #475569;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  outline: none;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.adp-status-filter:focus {
+  border-color: #60a5fa;
+}
+
+/* Table */
+
+.adp-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.adp-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.adp-table thead {
+  background: #f8fafc;
+}
+
+.adp-table th {
+  padding: 14px 17px;
+  color: #718096;
+  border-top: 1px solid #edf0f5;
+  border-bottom: 1px solid #edf0f5;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.adp-table td {
+  padding: 16px 17px;
+  color: #475569;
+  border-bottom: 1px solid #edf0f5;
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+.adp-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.adp-table tbody tr:hover {
+  background: #fbfdff;
+}
+
+.adp-id {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.adp-department-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 170px;
+}
+
+.adp-department-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #2563eb;
+  background: #eff6ff;
+  border-radius: 9px;
+}
+
+.adp-department-name strong {
+  color: #253047;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.adp-description {
+  min-width: 160px;
+  max-width: 250px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.adp-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.adp-status-badge > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.adp-status-badge.active {
+  color: #15803d;
+  background: #f0fdf4;
+}
+
+.adp-status-badge.active > span {
+  background: #22c55e;
+}
+
+.adp-status-badge.inactive {
+  color: #b45309;
+  background: #fffbeb;
+}
+
+.adp-status-badge.inactive > span {
+  background: #f59e0b;
+}
+
+.adp-date {
+  min-width: 100px;
+  white-space: nowrap;
+}
+
+.adp-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.adp-action-button {
+  width: 33px;
+  height: 33px;
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.adp-action-button.edit {
+  color: #2563eb;
+  background: #eff6ff;
+}
+
+.adp-action-button.edit:hover {
+  background: #dbeafe;
+}
+
+.adp-action-button.delete {
+  color: #dc2626;
+  background: #fef2f2;
+}
+
+.adp-action-button.delete:hover {
+  background: #fee2e2;
+}
+
+/* Empty and loading states */
+
+.adp-empty-state {
+  min-height: 255px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 30px 22px;
+  color: #94a3b8;
+  text-align: center;
+}
+
+.adp-empty-state h3 {
+  margin: 0;
+  color: #334155;
+  font-size: 16px;
+}
+
+.adp-empty-state p {
+  max-width: 430px;
+  margin: 0 0 5px;
+  color: #7b879b;
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.adp-loading-icon {
+  animation: adp-spin 1.2s linear infinite;
+}
+
+@keyframes adp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Footer */
+
+.adp-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 24px;
+  padding: 15px 2px;
+  color: #8792a6;
+  font-size: 11px;
+}
+
+.adp-footer span {
+  text-align: right;
+}
+
+/* Add/Edit/Delete dialogs */
+
+.adp-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 22px;
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.adp-modal {
+  width: 100%;
+  max-width: 520px;
+  max-height: calc(100vh - 44px);
+  overflow-y: auto;
+  padding: 25px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.22);
+}
+
+.adp-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.adp-modal-header > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.adp-modal-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #2563eb;
+  background: #eff6ff;
+  border-radius: 11px;
+}
+
+.adp-modal-header h2 {
+  margin: 0;
+  color: #172033;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.adp-modal-header p {
+  margin: 6px 0 0;
+  color: #7b879b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.adp-modal-close {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #64748b;
+  background: #f1f5f9;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.adp-modal-close:hover {
+  color: #172033;
+  background: #e2e8f0;
+}
+
+.adp-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.adp-modal-form > label:not(.adp-checkbox-label) {
+  margin-top: 8px;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.adp-modal-form > label > span {
+  color: #dc2626;
+}
+
+.adp-modal-form > input,
+.adp-modal-form > textarea {
+  width: 100%;
+  padding: 12px 13px;
+  color: #172033;
+  background: #f8fafc;
+  border: 1px solid #dbe2ec;
+  border-radius: 9px;
+  outline: none;
+  font-size: 13px;
+}
+
+.adp-modal-form > input {
+  height: 45px;
+}
+
+.adp-modal-form > textarea {
+  min-height: 100px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.adp-modal-form > input:focus,
+.adp-modal-form > textarea:focus {
+  background: white;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.09);
+}
+
+.adp-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 12px 0;
+  color: #475569;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.adp-checkbox-label input {
+  width: 16px;
+  height: 16px;
+  accent-color: #2563eb;
+}
+
+.adp-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.adp-confirm-modal {
+  max-width: 430px;
+  padding: 32px;
+  text-align: center;
+}
+
+.adp-confirm-icon {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 18px;
+  color: #dc2626;
+  background: #fef2f2;
+  border-radius: 50%;
+}
+
+.adp-confirm-modal h2 {
+  margin: 0 0 12px;
+  color: #172033;
+  font-size: 21px;
+}
+
+.adp-confirm-modal p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.adp-confirm-modal .adp-modal-actions {
+  justify-content: center;
+}
+
+/* Tablet and mobile */
+
+@media (max-width: 1100px) {
+  .adp-sidebar {
+    width: 225px;
+    min-width: 225px;
+  }
+
+  .adp-content {
+    padding: 24px 22px;
+  }
+
+  .adp-topbar {
+    padding: 20px 22px;
+  }
+
+  .adp-stats-grid {
+    gap: 12px;
+  }
+
+  .adp-stat-card {
+    gap: 11px;
+    padding: 17px;
+  }
+
+  .adp-table th,
+  .adp-table td {
+    padding: 13px 12px;
+  }
+}
+
+@media (max-width: 760px) {
+  .adp-layout {
+    display: block;
+  }
+
+  .adp-sidebar {
+    width: 100%;
+    min-width: 0;
+    min-height: auto;
+    padding: 14px;
+  }
+
+  .adp-brand {
+    padding: 3px 5px 15px;
+  }
+
+  .adp-menu-label {
+    margin: 8px 5px;
+  }
+
+  .adp-nav {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+
+  .adp-nav-link {
+    min-height: 39px;
+    flex-shrink: 0;
+    padding: 10px;
+    font-size: 11px;
+  }
+
+  .adp-sidebar-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 12px;
+  }
+
+  .adp-admin-card {
+    min-width: 0;
+    border-top: none;
+  }
+
+  .adp-logout {
+    width: auto;
+    flex-shrink: 0;
+  }
+
+  .adp-topbar {
+    min-height: 76px;
+  }
+
+  .adp-topbar h1 {
+    font-size: 19px;
+  }
+
+  .adp-page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .adp-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .adp-stat-card {
+    padding: 16px;
+  }
+
+  .adp-filters {
+    flex-direction: column;
+    padding: 15px;
+  }
+
+  .adp-status-filter {
+    width: 100%;
+    height: 42px;
+  }
+
+  .adp-table-heading {
+    padding: 18px 15px;
+  }
+
+  .adp-footer {
+    flex-direction: column;
+  }
+
+  .adp-footer span {
+    text-align: left;
+  }
+}
+
+@media (max-width: 420px) {
+  .adp-content {
+    padding: 20px 13px;
+  }
+
+  .adp-topbar {
+    padding: 17px 13px;
+  }
+
+  .adp-topbar h1 {
+    font-size: 16px;
+  }
+
+  .adp-refresh-button {
+    gap: 5px;
+    padding: 9px;
+    font-size: 11px;
+  }
+
+  .adp-page-heading h2 {
+    font-size: 22px;
+  }
+
+  .adp-modal {
+    padding: 19px;
+  }
+
+  .adp-confirm-modal {
+    padding: 25px 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .adp-layout *,
+  .adp-loading-icon {
+    animation: none !important;
+    transition: none !important;
+  }
+}

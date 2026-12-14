@@ -1,0 +1,262 @@
+
+/* ==========================================
+   NagarSathi - Citizen Registration Page
+   ========================================== */
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 18px;
+  background:
+    radial-gradient(circle at top left, rgba(37, 99, 235, 0.12), transparent 35%),
+    radial-gradient(circle at bottom right, rgba(13, 148, 136, 0.12), transparent 35%),
+    #f1f5f9;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.register-card {
+  width: 100%;
+  max-width: 540px;
+  padding: 38px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 22px;
+  box-shadow: 0 20px 55px rgba(15, 23, 42, 0.12);
+  animation: registerCardEnter 0.45s ease-out;
+}
+
+@keyframes registerCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Brand section */
+
+.login-brand {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.login-brand h1 {
+  margin: 0 0 8px;
+  color: #2563eb;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.login-brand p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Heading */
+
+.register-card h2 {
+  margin: 0 0 9px;
+  color: #0f172a;
+  font-size: 27px;
+  font-weight: 750;
+  text-align: center;
+}
+
+.login-subtitle {
+  margin: 0 0 27px;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* Registration form */
+
+.register-card form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 16px;
+}
+
+.register-card form label {
+  display: block;
+  align-self: end;
+  margin-top: 5px;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.register-card form input {
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  padding: 11px 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  outline: none;
+  background: #f8fafc;
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.register-card form input::placeholder {
+  color: #94a3b8;
+}
+
+.register-card form input:hover {
+  border-color: #94a3b8;
+}
+
+.register-card form input:focus {
+  border-color: #2563eb;
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.11);
+}
+
+/* Full-width password fields */
+
+.register-card form label[for="password"],
+.register-card form input[name="password"],
+.register-card form label[for="confirmPassword"],
+.register-card form input[name="confirmPassword"] {
+  grid-column: 1 / -1;
+}
+
+/* Error and success messages */
+
+.login-error,
+.register-success {
+  grid-column: 1 / -1;
+  margin: 5px 0 0;
+  padding: 12px 14px;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.login-error {
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+}
+
+.register-success {
+  color: #047857;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+}
+
+/* Register button */
+
+.register-card form button {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 49px;
+  margin-top: 10px;
+  padding: 13px 18px;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #2563eb, #0d9488);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 750;
+  cursor: pointer;
+  box-shadow: 0 7px 16px rgba(37, 99, 235, 0.17);
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.register-card form button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 11px 22px rgba(37, 99, 235, 0.25);
+}
+
+.register-card form button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.register-card form button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Sign-in link */
+
+.register-link {
+  margin: 24px 0 0;
+  color: #64748b;
+  font-size: 14px;
+  text-align: center;
+}
+
+.register-link a {
+  color: #2563eb;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.register-link a:hover {
+  color: #0d9488;
+  text-decoration: underline;
+}
+
+/* Mobile responsive design */
+
+@media (max-width: 520px) {
+  .login-page {
+    padding: 18px 12px;
+  }
+
+  .register-card {
+    padding: 27px 20px;
+    border-radius: 17px;
+  }
+
+  .login-brand h1 {
+    font-size: 29px;
+  }
+
+  .register-card h2 {
+    font-size: 23px;
+  }
+
+  .register-card form {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .register-card form label,
+  .register-card form input,
+  .register-card form button,
+  .login-error,
+  .register-success {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .register-card {
+    animation: none;
+  }
+
+  .register-card form input,
+  .register-card form button {
+    transition: none;
+  }
+}
