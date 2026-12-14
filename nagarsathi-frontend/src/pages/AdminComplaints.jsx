@@ -61,7 +61,7 @@ export default function AdminComplaints() {
       } else {
         setError(
           err.response?.data?.detail ||
-          "Could not load complaints. Check the Django API."
+          "Could not load complaints. The backend server may be waking up; please retry in a moment."
         );
       }
 

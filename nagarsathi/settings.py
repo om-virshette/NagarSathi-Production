@@ -20,11 +20,19 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env", override=False)
 
 
-def _parse_csv_env(names, default=None):
+def _parse_csv_env(names, default=None, strip_trailing_slash=False):
     for name in names:
         raw = os.getenv(name, "").strip()
         if raw:
-            return [item.strip() for item in raw.split(",") if item.strip()]
+            items = []
+            for item in raw.split(","):
+                val = item.strip()
+                if strip_trailing_slash:
+                    val = val.rstrip("/")
+                if val:
+                    items.append(val)
+            if items:
+                return items
     return list(default) if default else []
 
 
@@ -135,14 +143,17 @@ if DATABASE_URL:
         "true",
         "yes",
     )
-    DATABASES = {
-        "default": dj_database_url.parse(
-            DATABASE_URL,
-            conn_max_age=600,
-            conn_health_checks=True,
-            ssl_require=db_ssl_require,
-        )
-    }
+    db_config = dj_database_url.parse(
+        DATABASE_URL,
+        conn_max_age=600,
+        conn_health_checks=True,
+        ssl_require=db_ssl_require,
+    )
+    if db_config.get("ENGINE") == "django.db.backends.postgresql":
+        options = dict(db_config.get("OPTIONS") or {})
+        options.setdefault("connect_timeout", 10)
+        db_config["OPTIONS"] = options
+    DATABASES = {"default": db_config}
 elif DB_NAME:
     DATABASES = {
         "default": {
@@ -257,12 +268,14 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # CORS & CSRF
 CORS_ALLOWED_ORIGINS = _parse_csv_env(
     ["CORS_ALLOWED_ORIGINS"],
+    strip_trailing_slash=True,
     default=["http://localhost:5173", "http://127.0.0.1:5173"] if DEBUG else [],
 )
 CORS_ALLOW_CREDENTIALS = True
 
 CSRF_TRUSTED_ORIGINS = _parse_csv_env(
     ["CSRF_TRUSTED_ORIGINS"],
+    strip_trailing_slash=True,
     default=["http://localhost:5173", "http://127.0.0.1:5173"] if DEBUG else [],
 )
 if RENDER_EXTERNAL_HOSTNAME:

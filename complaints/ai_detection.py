@@ -63,7 +63,7 @@ def get_ai_status():
         }
     try:
         import ultralytics  # noqa: F401
-    except ImportError:
+    except Exception:
         return {
             "available": False,
             "reason": "YOLO11 runtime is excluded on free-tier (512 MB RAM); manual category selection is active.",

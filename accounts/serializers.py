@@ -52,44 +52,41 @@ class RegisterSerializer(serializers.ModelSerializer):
             )
 
         return email
-    
 
-def validate_phone(self, value):
-    phone = value.strip()
+    def validate_phone(self, value):
+        phone = value.strip()
 
-    if not phone:
-        return phone
+        if not phone:
+            return phone
 
-    if User.objects.filter(phone=phone).exists():
-        raise serializers.ValidationError(
-            "This phone number is already registered. Please use another phone number."
-        )
-
-    # Also compare numbers after removing common formatting characters.
-    normalized_phone = "".join(
-        character for character in phone if character.isdigit()
-    )
-
-    for existing_phone in User.objects.exclude(
-        phone__isnull=True
-    ).exclude(phone="").values_list("phone", flat=True):
-        existing_normalized = "".join(
-            character
-            for character in existing_phone
-            if character.isdigit()
-        )
-
-        if normalized_phone == existing_normalized:
+        if User.objects.filter(phone=phone).exists():
             raise serializers.ValidationError(
                 "This phone number is already registered. Please use another phone number."
             )
 
-    return phone
+        # Also compare numbers after removing common formatting characters.
+        normalized_phone = "".join(
+            character for character in phone if character.isdigit()
+        )
 
+        for existing_phone in User.objects.exclude(
+            phone__isnull=True
+        ).exclude(phone="").values_list("phone", flat=True):
+            existing_normalized = "".join(
+                character
+                for character in existing_phone
+                if character.isdigit()
+            )
 
+            if normalized_phone == existing_normalized:
+                raise serializers.ValidationError(
+                    "This phone number is already registered. Please use another phone number."
+                )
+
+        return phone
 
     def create(self, validated_data):
-        # Public registration must always create a CITIZEN.
+        # Public registration must always create a CITIZEN with hashed password.
         validated_data["role"] = User.Role.CITIZEN
 
         return User.objects.create_user(**validated_data)

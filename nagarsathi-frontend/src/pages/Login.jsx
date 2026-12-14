@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   Eye,
@@ -30,7 +30,17 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [wakingServer, setWakingServer] = useState(false);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (!loading) {
+      setWakingServer(false);
+      return;
+    }
+    const timer = setTimeout(() => setWakingServer(true), 3500);
+    return () => clearTimeout(timer);
+  }, [loading]);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -81,8 +91,14 @@ export default function Login() {
         setError(
           "Your account does not have permission to log in."
         );
-      } else if (!err.response && err.message) {
-        setError(err.message);
+      } else if (err.code === "ECONNABORTED") {
+        setError(
+          "The server took too long to respond (Render free tier cold start). Please wait a moment and try again."
+        );
+      } else if (!err.response) {
+        setError(
+          "Unable to reach the server right now. If the backend was asleep, please wait a few seconds and try again."
+        );
       } else {
         setError(
           err.response?.data?.detail ||
@@ -183,6 +199,13 @@ export default function Login() {
             <div className="login-error" role="alert">
               <AlertCircle size={18} />
               <span>{error}</span>
+            </div>
+          )}
+
+          {wakingServer && (
+            <div className="login-error" role="status" style={{ background: "#eff6ff", color: "#1d4ed8", borderColor: "#bfdbfe" }}>
+              <LoaderCircle size={18} className="spin" />
+              <span>Connecting to server... Render free-tier cold starts can take 30–90 seconds.</span>
             </div>
           )}
 

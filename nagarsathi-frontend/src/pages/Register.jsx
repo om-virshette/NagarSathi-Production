@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import api from "../api/axios";
 import "../styles/citizen-register.css";
@@ -20,6 +20,16 @@ function Register() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
+  const [wakingServer, setWakingServer] = useState(false);
+
+  useEffect(() => {
+    if (!loading) {
+      setWakingServer(false);
+      return;
+    }
+    const timer = setTimeout(() => setWakingServer(true), 3500);
+    return () => clearTimeout(timer);
+  }, [loading]);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -125,9 +135,13 @@ function Register() {
     } catch (err) {
       if (err.response?.data) {
         setError(getErrorMessage(err.response.data));
+      } else if (err.code === "ECONNABORTED") {
+        setError(
+          "The server took too long to respond (Render free tier cold start). Please wait a moment and try again."
+        );
       } else if (err.request) {
         setError(
-          "Unable to connect to the server. Please check that Django is running."
+          "Unable to reach the server right now. If the backend was asleep, please wait a few seconds and try again."
         );
       } else {
         setError("Registration failed. Please try again.");
@@ -239,6 +253,12 @@ function Register() {
           {success && (
             <p className="register-success" role="status">
               {success}
+            </p>
+          )}
+
+          {wakingServer && (
+            <p className="register-success" role="status" style={{ background: "#eff6ff", color: "#1d4ed8", borderColor: "#bfdbfe" }}>
+              Connecting to server... Render free-tier cold starts can take 30–90 seconds.
             </p>
           )}
 

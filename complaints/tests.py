@@ -3,6 +3,7 @@ from io import BytesIO, StringIO
 from django.contrib.auth import get_user_model
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.core.management import call_command
+from django.test import override_settings
 from django.urls import reverse
 from PIL import Image
 from rest_framework import status
@@ -50,6 +51,7 @@ class NagarSathiDeploymentTests(APITestCase):
             employee_id="EMP-T-1",
         )
 
+    @override_settings(SECURE_SSL_REDIRECT=True, SECURE_REDIRECT_EXEMPT=[r'^api/health/?$', r'^health/?$'])
     def test_health_check_endpoint(self):
         res = self.client.get(reverse("health-check"))
         self.assertEqual(res.status_code, status.HTTP_200_OK)
