@@ -13,7 +13,26 @@ logger = logging.getLogger(__name__)
 
 
 class HealthCheckView(APIView):
-    """Health check endpoint for Render readiness and liveness probes."""
+    """Lightweight liveness endpoint for Render health checks (no DB or AI loading)."""
+
+    permission_classes = [AllowAny]
+    authentication_classes = []
+
+    def get(self, request):
+        return Response(
+            {
+                "status": "ok",
+                "service": "nagarsathi-backend",
+                "storage": "cloudinary"
+                if getattr(settings, "USE_CLOUDINARY", False)
+                else "local",
+            },
+            status=status.HTTP_200_OK,
+        )
+
+
+class ReadinessCheckView(APIView):
+    """Readiness endpoint verifying PostgreSQL connectivity and AI config without importing torch/YOLO."""
 
     permission_classes = [AllowAny]
     authentication_classes = []
@@ -25,13 +44,15 @@ class HealthCheckView(APIView):
                 cursor.execute("SELECT 1")
                 cursor.fetchone()
         except Exception as exc:
-            logger.error("Health check DB error: %s", exc)
+            logger.error("Readiness check DB error: %s", exc)
             db_ok = False
 
         payload = {
             "status": "ok" if db_ok else "degraded",
             "database": "ok" if db_ok else "error",
-            "storage": "cloudinary" if getattr(settings, "USE_CLOUDINARY", False) else "local",
+            "storage": "cloudinary"
+            if getattr(settings, "USE_CLOUDINARY", False)
+            else "local",
             "ai_model": get_ai_status(),
         }
         return Response(

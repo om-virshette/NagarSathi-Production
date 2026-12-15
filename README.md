@@ -1,4 +1,4 @@
-# NagarSathi – AI-Powered Civic Complaint Portal
+# NagarSathi â€“ AI-Powered Civic Complaint Portal
 
 Full-stack civic complaint portal with **Citizen**, **Department Staff**, **Worker**, and **Admin** workflows, built with **React + Vite** and **Django REST Framework + SimpleJWT**, configured for **Render Free Tier** deployment using **Render PostgreSQL**, **WhiteNoise**, **Cloudinary**, and **YOLO11 CPU inference hooks**.
 
@@ -6,13 +6,13 @@ Full-stack civic complaint portal with **Citizen**, **Department Staff**, **Work
 
 ## Render Blueprint Architecture (`render.yaml`)
 
-1. **`nagarsathi-db` (Render PostgreSQL — Free Plan)**
+1. **`nagarsathi-db` (Render PostgreSQL â€” Free Plan)**
    - Connected automatically to the backend via `DATABASE_URL`.
-2. **`nagarsathi-backend` (Render Web Service — Python, Free Plan)**
-   - **Build Command**: `bash build.sh` (installs `requirements.txt` and runs `collectstatic --noinput`)
-   - **Start Command**: `python manage.py migrate --noinput && gunicorn nagarsathi.wsgi:application --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120`
-   - **Health Check**: `/api/health/`
-3. **`nagarsathi-frontend` (Render Static Site — Free Plan)**
+2. **`nagarsathi-backend` (Render Web Service â€” Python, Free Plan)**
+   - **Build Command**: `bash build.sh` (installs `requirements.txt`, runs `collectstatic --noinput`, and runs `migrate --noinput`)
+   - **Start Command**: `gunicorn nagarsathi.wsgi:application --bind 0.0.0.0:$PORT --workers 1 --threads 4 --timeout 120 --preload`
+   - **Health Check**: `/api/health/` (lightweight HTTP 200; DB readiness at `/api/ready/`)
+3. **`nagarsathi-frontend` (Render Static Site â€” Free Plan)**
    - **Root Directory**: `nagarsathi-frontend`
    - **Build Command**: `npm ci && npm run build`
    - **Publish Directory**: `dist`

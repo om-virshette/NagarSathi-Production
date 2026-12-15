@@ -138,14 +138,17 @@ DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
 DB_NAME = os.getenv("DB_NAME", "").strip()
 
 if DATABASE_URL:
-    db_ssl_require = os.getenv("DB_SSL_REQUIRE", "False").strip().lower() in (
-        "1",
-        "true",
-        "yes",
-    )
+    _db_ssl_env = os.getenv("DB_SSL_REQUIRE", "").strip().lower()
+    if _db_ssl_env in ("1", "true", "yes"):
+        db_ssl_require = True
+    elif _db_ssl_env in ("0", "false", "no"):
+        db_ssl_require = False
+    else:
+        db_ssl_require = ".render.com" in DATABASE_URL and "sslmode=" not in DATABASE_URL
+
     db_config = dj_database_url.parse(
         DATABASE_URL,
-        conn_max_age=600,
+        conn_max_age=300,
         conn_health_checks=True,
         ssl_require=db_ssl_require,
     )
@@ -298,7 +301,7 @@ if not DEBUG:
         "true",
         "yes",
     )
-    SECURE_REDIRECT_EXEMPT = [r"^api/health/?$", r"^health/?$"]
+    SECURE_REDIRECT_EXEMPT = [r"^api/health/?$", r"^health/?$", r"^api/ready/?$", r"^api/health/db/?$"]
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
     SECURE_HSTS_SECONDS = int(os.getenv("SECURE_HSTS_SECONDS", "31536000"))

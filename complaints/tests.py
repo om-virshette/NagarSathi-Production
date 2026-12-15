@@ -51,13 +51,25 @@ class NagarSathiDeploymentTests(APITestCase):
             employee_id="EMP-T-1",
         )
 
-    @override_settings(SECURE_SSL_REDIRECT=True, SECURE_REDIRECT_EXEMPT=[r'^api/health/?$', r'^health/?$'])
-    def test_health_check_endpoint(self):
-        res = self.client.get(reverse("health-check"))
+    @override_settings(
+        SECURE_SSL_REDIRECT=True,
+        SECURE_REDIRECT_EXEMPT=[r"^api/health/?$", r"^health/?$", r"^api/ready/?$", r"^api/health/db/?$"],
+    )
+    def test_health_and_readiness_endpoints(self):
+        import sys
+
+        with self.assertNumQueries(0):
+            res = self.client.get(reverse("health-check"))
         self.assertEqual(res.status_code, status.HTTP_200_OK)
         self.assertEqual(res.data["status"], "ok")
-        self.assertEqual(res.data["database"], "ok")
-        self.assertIn("ai_model", res.data)
+        self.assertNotIn("database", res.data)
+
+        ready_res = self.client.get(reverse("readiness-check"))
+        self.assertEqual(ready_res.status_code, status.HTTP_200_OK)
+        self.assertEqual(ready_res.data["database"], "ok")
+        self.assertIn("ai_model", ready_res.data)
+        self.assertNotIn("torch", sys.modules)
+        self.assertNotIn("ultralytics", sys.modules)
 
     def test_complaint_workflow_and_ai_fallback(self):
         self.client.force_authenticate(user=self.citizen)

@@ -1,3 +1,4 @@
+import importlib.util
 import logging
 import threading
 from io import BytesIO
@@ -61,9 +62,7 @@ def get_ai_status():
             "available": False,
             "reason": "Trained YOLO11 weights (best.pt) are not present; manual category selection is active.",
         }
-    try:
-        import ultralytics  # noqa: F401
-    except Exception:
+    if importlib.util.find_spec("ultralytics") is None:
         return {
             "available": False,
             "reason": "YOLO11 runtime is excluded on free-tier (512 MB RAM); manual category selection is active.",
